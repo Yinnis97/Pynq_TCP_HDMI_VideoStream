@@ -1,0 +1,31 @@
+Nothing to build in platform 'TCP_HDMI_XSA'
+
+18:49:32 **** Incremental Build of configuration Debug for project HDMI_FreeRTOS_App ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building file: ../src/vdma_user_config.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/vdma_user_config.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/DevWorks/TCP_HDMI/Vitis_FreeRTOS_HDMI/TCP_HDMI_XSA/export/TCP_HDMI_XSA/sw/TCP_HDMI_XSA/freertos10_xilinx_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/vdma_user_config.d" -MT"src/vdma_user_config.o" -o "src/vdma_user_config.o" "../src/vdma_user_config.c"
+../src/vdma_user_config.c: In function 'Init_vdma_thread':
+../src/vdma_user_config.c:16:5: warning: this 'while' clause does not guard... [-Wmisleading-indentation]
+   16 |     while(!connection_index);
+      |     ^~~~~
+../src/vdma_user_config.c:17:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'while'
+   17 |         while(1)
+      |         ^~~~~
+'Finished building: ../src/vdma_user_config.c'
+' '
+'Building target: HDMI_FreeRTOS_App.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LC:/DevWorks/TCP_HDMI/Vitis_FreeRTOS_HDMI/TCP_HDMI_XSA/export/TCP_HDMI_XSA/sw/TCP_HDMI_XSA/freertos10_xilinx_ps7_cortexa9_0/bsplib/lib -o "HDMI_FreeRTOS_App.elf"  ./src/iic_phyreset.o ./src/image.o ./src/main.o ./src/platform.o ./src/tcp_hdmi.o ./src/vdma_user_config.o   -Wl,--start-group,-lxil,-lfreertos,-lgcc,-lc,--end-group -Wl,--start-group,-lxil,-llwip4,-lgcc,-lc,--end-group
+'Finished building target: HDMI_FreeRTOS_App.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size HDMI_FreeRTOS_App.elf  |tee "HDMI_FreeRTOS_App.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+2968669	   3552	7460928	10433149	 9f327d	HDMI_FreeRTOS_App.elf
+'Finished building: HDMI_FreeRTOS_App.elf.size'
+' '
